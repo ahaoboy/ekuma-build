@@ -48,9 +48,9 @@ jobs:
 
           ls -lh dist
 
-          tar -czf ../ekuma-${{ matrix.target }}.tar.gz -C dist .
+          tar -czf ./ekuma-${{ matrix.target }}.tar.gz -C dist .
 
-          ls -l ../ekuma-${{ matrix.target }}.tar.gz
+          ls -l ./ekuma-${{ matrix.target }}.tar.gz
 
       - name: Upload
         uses: actions/upload-artifact@v4
