@@ -1,0 +1,5 @@
+/ekuma
+/dist
+/*.gz
+/go.mod
+/go.sum
