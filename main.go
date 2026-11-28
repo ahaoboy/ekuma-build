@@ -19,7 +19,7 @@ func main() {
 	ctx := context.Background()
 	var vm ekuma.VM
 	global := vm.Global()
-	toString, err := global.Get("String")
+	toString, err := global.Get(ctx, "String")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -36,10 +36,10 @@ func main() {
 		fmt.Println(strings.Join(parts, " "))
 		return nil, nil
 	})
-	if err := global.Set("print", print); err != nil {
+	if err := global.Set(ctx, "print", print); err != nil {
 		log.Fatal(err)
 	}
-	if err := global.Set("console", map[string]any{
+	if err := global.Set(ctx, "console", map[string]any{
 		"log": print,
 	}); err != nil {
 		log.Fatal(err)
